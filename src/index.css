@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap');
+
+@theme {
+  --font-serif: "Georgia", serif;
+  --font-cursive: "Dancing Script", cursive;
+  
+  --color-soft-pink: #ffe4e1;
+  --color-baby-pink: #ffd1dc;
+  --color-blush-pink: #ffb7c5;
+  --color-lace-pink: #fff0f5;
+  --color-rose-pink: #ff69b4;
+}
+
+@layer base {
+  body {
+    @apply bg-lace-pink text-gray-700 overflow-x-hidden selection:bg-rose-pink selection:text-white font-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-xl shadow-pink-200/30 rounded-[2.5rem];
+  }
+  
+  .glow-pink {
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.4), 0 0 20px rgba(255, 105, 180, 0.2);
+  }
+
+  .floating-slow {
+    animation: floating 6s ease-in-out infinite;
+  }
+
+  .sparkle-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sparkle-effect::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .sparkle-effect:active::after {
+    opacity: 1;
+  }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes breathing {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.breathing {
+  animation: breathing 4s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-baby-pink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush-pink);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cute-pink);
+}
